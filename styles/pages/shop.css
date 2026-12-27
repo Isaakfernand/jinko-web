@@ -1,0 +1,375 @@
+/* =============================================================
+   /shop/ — comprehensive catalogue page
+   ============================================================= */
+
+body { background: var(--natural-100); }
+
+/* ---------- Hero ---------- */
+.shop-hero {
+  max-width: 1440px; margin: 0 auto;
+  padding: 96px 48px 64px;
+}
+.shop-hero .kicker { display: block; margin-bottom: 22px; color: var(--ink-500); }
+.shop-hero h1 {
+  font-family: var(--font-display);
+  font-size: 104px; font-weight: 500;
+  letter-spacing: -0.025em; line-height: 0.96;
+  color: var(--indigo-900);
+  margin: 0 0 26px;
+  max-width: 14ch; text-wrap: balance;
+}
+.shop-hero h1 .small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 18px; font-weight: 400;
+  letter-spacing: 0; color: var(--ink-500);
+  margin-top: 22px; line-height: 1.55; max-width: 44ch;
+}
+.shop-hero .meta {
+  display: flex; gap: 48px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.shop-hero .meta .item {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-500);
+}
+.shop-hero .meta .item .v {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--indigo-900);
+  text-transform: none;
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+/* ---------- Archetype row ---------- */
+.archetypes {
+  max-width: 1440px;
+  margin: 32px auto 0;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.archetype {
+  border: 1px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.archetype:hover { border-color: var(--indigo-900); }
+.archetype .hero {
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--natural-200);
+  position: relative;
+}
+.archetype .hero .tag {
+  position: absolute;
+  top: 16px; left: 16px;
+  font-family: var(--font-latin);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--indigo-900);
+  background: var(--natural-100);
+  padding: 5px 10px;
+}
+.archetype .body {
+  padding: 24px 28px 28px;
+}
+.archetype .body .num {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+.archetype .body h2 {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.1;
+  color: var(--indigo-900);
+  margin: 0 0 4px;
+}
+.archetype .body .latin {
+  font-family: var(--font-latin);
+  font-size: 12px; color: var(--ink-500);
+  margin-bottom: 22px;
+}
+.archetype .body p {
+  font-family: var(--font-body);
+  font-size: 14.5px; line-height: 1.7;
+  color: var(--ink-900);
+  margin: 0 0 24px;
+  max-width: 38ch;
+}
+.archetype .foot {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.archetype .foot .price {
+  font-family: var(--font-mono);
+  font-size: 14px; color: var(--ink-900);
+}
+.archetype .foot .price .from {
+  font-family: var(--font-latin);
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-500);
+  display: block;
+  margin-bottom: 4px;
+}
+.archetype .foot .cta {
+  font-family: var(--font-body);
+  font-size: 13px; color: var(--indigo-900);
+}
+.archetype:hover .foot .cta { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Section heading bar ---------- */
+.shop-section-head {
+  max-width: 1440px; margin: 0 auto;
+  padding: 96px 48px 32px;
+  display: flex; justify-content: space-between; align-items: end;
+  gap: 48px;
+  border-bottom: 1px solid var(--line);
+}
+.shop-section-head h2 {
+  font-family: var(--font-display);
+  font-size: 56px; font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.05;
+  color: var(--indigo-900);
+  margin: 0;
+}
+.shop-section-head .kicker { display: block; margin-bottom: 14px; color: var(--ink-500); }
+.shop-section-head .right {
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-500);
+  padding-bottom: 12px;
+}
+
+/* ---------- Filter toolbar ---------- */
+.shop-toolbar {
+  position: sticky; top: 64px; z-index: 40;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.shop-toolbar .inner {
+  max-width: 1440px; margin: 0 auto;
+  padding: 16px 48px;
+  display: flex; gap: 32px; align-items: center;
+  flex-wrap: wrap;
+}
+.shop-toolbar .group {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-500);
+}
+.shop-toolbar .chip {
+  font-family: var(--font-body);
+  font-size: 12.5px; letter-spacing: 0.02em;
+  color: var(--ink-900);
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+  text-transform: none;
+}
+.shop-toolbar .chip.active {
+  background: var(--indigo-900); color: var(--natural-100);
+  border-color: var(--indigo-900);
+}
+.shop-toolbar .chip:hover:not(.active) { border-color: var(--indigo-900); }
+.shop-toolbar .right {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-500);
+}
+
+/* ---------- Curated grid ---------- */
+.shop-grid {
+  max-width: 1440px; margin: 0 auto;
+  padding: 48px 48px 96px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+}
+.shop-card {
+  background: var(--white);
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.shop-card.hidden { display: none; }
+.shop-card .photo {
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--natural-200);
+  position: relative;
+  overflow: hidden;
+}
+.shop-card .photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--dur-image) var(--ease-out);
+}
+.shop-card:hover .photo img { transform: scale(1.02); }
+.shop-card .photo .corner {
+  position: absolute;
+  top: 14px; right: 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--natural-100);
+  background: rgba(0,0,0,0.45);
+  padding: 4px 8px;
+}
+.shop-card .body { padding: 18px 0 0; }
+.shop-card .body .kicker {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 6px;
+  display: block;
+}
+.shop-card .body h3 {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 500;
+  letter-spacing: -0.01em; line-height: 1.2;
+  color: var(--indigo-900);
+  margin: 0 0 4px;
+}
+.shop-card .body .meta {
+  font-family: var(--font-latin);
+  font-size: 12px; color: var(--ink-500);
+  margin-bottom: 14px;
+}
+.shop-card .body .foot {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.shop-card .body .foot .price {
+  font-family: var(--font-mono);
+  font-size: 14px; color: var(--ink-900);
+}
+.shop-card .body .foot .lead {
+  font-family: var(--font-latin);
+  font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+
+/* ---------- Fabric strip teaser ---------- */
+.shop-fabrics {
+  background: var(--natural-200);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.shop-fabrics .inner {
+  max-width: 1440px; margin: 0 auto;
+  padding: 80px 48px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 64px; align-items: end;
+}
+.shop-fabrics .l h2 {
+  font-family: var(--font-display);
+  font-size: 56px; font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--indigo-900);
+  margin: 0 0 14px;
+  max-width: 14ch;
+}
+.shop-fabrics .l .kicker { display: block; margin-bottom: 18px; color: var(--ink-500); }
+.shop-fabrics .l p {
+  font-family: var(--font-body);
+  font-size: 15px; line-height: 1.7;
+  color: var(--ink-900);
+  max-width: 44ch;
+  margin: 0 0 24px;
+}
+.shop-fabrics .r {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.shop-fabrics .swatch {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.shop-fabrics .swatch .sw {
+  aspect-ratio: 1;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--natural-200);
+}
+.shop-fabrics .swatch .lbl {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--ink-500);
+  margin-top: 8px;
+}
+.shop-fabrics .swatch .lbl span:first-child {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--indigo-900);
+  letter-spacing: 0;
+}
+.shop-fabrics .swatch:hover .sw { opacity: 0.92; }
+
+/* ---------- Bottom CTA ---------- */
+.shop-cta {
+  max-width: 1440px; margin: 0 auto;
+  padding: 96px 48px 96px;
+  text-align: center;
+}
+.shop-cta .kicker { display: block; margin-bottom: 18px; color: var(--ink-500); }
+.shop-cta h2 {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.1;
+  color: var(--indigo-900);
+  margin: 0 auto 18px;
+  max-width: 22ch;
+}
+.shop-cta p {
+  font-family: var(--font-body);
+  font-size: 16px; line-height: 1.7;
+  color: var(--ink-900);
+  margin: 0 auto 28px;
+  max-width: 56ch;
+}
+.shop-cta .actions {
+  display: inline-flex; gap: 16px;
+}
+
+@media (max-width: 1080px) {
+  .archetypes { grid-template-columns: 1fr; }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .shop-fabrics .inner { grid-template-columns: 1fr; }
+  .shop-fabrics .r { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* quiet-luxury pass — understated from-pricing on curated cards */
+.shop-card .body .foot .price { font-family: var(--font-mono); font-size: 12px; color: var(--ink-500); }
+.shop-card .body .foot .price .from { font-family: var(--font-latin); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 6px; color: var(--ink-300); }

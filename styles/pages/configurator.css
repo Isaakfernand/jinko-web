@@ -1,0 +1,186 @@
+/* ============================================================
+   Configurator — 五階配置流程
+   Matches Configurator.tsx: .config / .config-progress > .crumb /
+   .config-body > .step / .opts / .card-opt / .review-grid / .config-nav
+   ============================================================ */
+
+.config { background: var(--natural-100); min-height: calc(100vh - 64px); }
+
+/* ---------- Progress crumbs ---------- */
+.config-progress {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 64px; z-index: 40;
+}
+.config-progress .inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 48px;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.config-progress .crumb {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 20px 12px;
+  background: transparent; border: none; border-right: 1px solid var(--line);
+  cursor: default; position: relative; text-align: center;
+}
+.config-progress .crumb:last-child { border-right: none; }
+.config-progress .crumb.done { cursor: pointer; }
+.config-progress .crumb .n {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--ink-300);
+}
+.config-progress .crumb .t {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  color: var(--ink-300);
+}
+.config-progress .crumb.done .n,
+.config-progress .crumb.done .t { color: var(--ink-500); }
+.config-progress .crumb.active .n { color: var(--indigo-500); }
+.config-progress .crumb.active .t { color: var(--indigo-900); }
+.config-progress .crumb.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--indigo-900);
+}
+
+/* ---------- Body / step ---------- */
+.config-body { max-width: 1180px; margin: 0 auto; padding: 56px 48px 40px; min-height: 460px; }
+.config-body .step h2 {
+  font-family: var(--font-display); font-size: 40px; font-weight: 500;
+  color: var(--indigo-900); letter-spacing: -0.01em; line-height: 1.1;
+  margin: 0 0 10px;
+}
+.config-body .step .lede {
+  font-family: var(--font-body); font-size: 15px; color: var(--ink-500);
+  line-height: 1.7; margin: 0 0 36px; max-width: 560px;
+}
+.config-body .step .lede a { color: var(--indigo-700); text-underline-offset: 3px; }
+
+/* ---------- Option grids ---------- */
+.opts { display: grid; gap: 16px; }
+.opts-sil { grid-template-columns: repeat(3, 1fr); }
+.opts-fab { grid-template-columns: repeat(4, 1fr); }
+.opts-size { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.opts-detail { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Card option (silhouette / fabric) ---------- */
+.card-opt {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); background: var(--white);
+  padding: 0; cursor: pointer; text-align: left; overflow: hidden;
+  transition: border-color var(--dur-micro, .15s) ease, box-shadow var(--dur-micro, .15s) ease, transform var(--dur-micro, .15s) ease;
+}
+.card-opt:hover:not(.disabled):not(.active) { border-color: var(--indigo-500); }
+.card-opt.active {
+  border-color: var(--indigo-900);
+  box-shadow: 0 0 0 1px var(--indigo-900);
+}
+.card-opt .img {
+  width: 100%; aspect-ratio: 4/5;
+  background-size: cover; background-position: center;
+  background-color: var(--natural-200);
+}
+.card-opt .b { padding: 16px 18px 18px; }
+.card-opt .b .t {
+  font-family: var(--font-display); font-size: 18px; font-weight: 500;
+  color: var(--ink-900); line-height: 1.2;
+}
+.card-opt .b .m {
+  font-family: var(--font-latin); font-size: 10.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-500); margin-top: 6px;
+}
+.card-opt .b .p {
+  font-family: var(--font-mono); font-size: 13px; color: var(--ink-700);
+  margin-top: 12px;
+}
+
+/* ---------- Size card ---------- */
+.card-opt.size-card {
+  aspect-ratio: 1 / 1; align-items: center; justify-content: center;
+  padding: 0;
+}
+.card-opt.size-card .num {
+  font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--ink-900);
+}
+.card-opt.size-card .eu {
+  font-family: var(--font-latin); font-size: 10px; letter-spacing: 0.08em;
+  color: var(--ink-500); margin-top: 3px;
+}
+.card-opt.size-card.active { background: var(--indigo-900); border-color: var(--indigo-900); }
+.card-opt.size-card.active .num { color: var(--natural-100); }
+.card-opt.size-card.active .eu { color: rgba(255, 255, 255, 0.7); }
+.card-opt.size-card.disabled { opacity: 0.4; cursor: not-allowed; }
+.card-opt.size-card.disabled .num { text-decoration: line-through; }
+
+/* ---------- Detail chips ---------- */
+.detail-group { margin-bottom: 36px; }
+.detail-group h3 {
+  font-family: var(--font-display); font-size: 20px; font-weight: 500;
+  color: var(--indigo-900); margin: 0 0 16px;
+}
+.card-opt.detail {
+  flex-direction: row; align-items: center;
+  padding: 12px 22px; border-radius: 0;
+  font-family: var(--font-body); font-size: 14px; color: var(--ink-900);
+}
+.card-opt.detail.active { background: var(--indigo-900); border-color: var(--indigo-900); color: var(--natural-100); }
+
+/* ---------- Review step ---------- */
+.review-grid {
+  display: grid; grid-template-columns: 280px 1fr 280px; gap: 32px; align-items: start;
+}
+.review-grid .img {
+  width: 100%; aspect-ratio: 4/5; background-size: cover; background-position: center;
+  background-color: var(--natural-200); border: 1px solid var(--line);
+}
+.review-grid .lines dl { margin: 0; }
+.review-grid .lines dl > div {
+  display: flex; justify-content: space-between; gap: 20px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.review-grid .lines dt {
+  font-family: var(--font-latin); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-500);
+}
+.review-grid .lines dd {
+  margin: 0; font-family: var(--font-body); font-size: 15px; color: var(--ink-900);
+  text-align: right;
+}
+.price-card { background: var(--white); border: 1px solid var(--line); padding: 24px 26px; }
+.price-card .row {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  font-family: var(--font-body); font-size: 14px; color: var(--ink-500);
+}
+.price-card .row span:last-child { font-family: var(--font-mono); color: var(--ink-900); }
+.price-card .row.big {
+  border-top: 1px solid var(--line); margin-top: 6px; padding-top: 16px;
+  font-size: 16px; color: var(--indigo-900);
+}
+.price-card .row.big span:last-child { font-size: 20px; font-weight: 500; color: var(--indigo-900); }
+.price-card .row.dep { color: var(--ink-500); font-size: 13px; }
+
+/* ---------- Nav bar ---------- */
+.config-nav {
+  position: sticky; bottom: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1180px; margin: 0 auto; padding: 18px 48px;
+  background: var(--white); border-top: 1px solid var(--line);
+}
+.config-nav .now { text-align: center; }
+.config-nav .now-label {
+  font-family: var(--font-latin); font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-500);
+}
+.config-nav .now-amt {
+  font-family: var(--font-mono); font-size: 18px; color: var(--indigo-900);
+  font-weight: 500; margin-top: 2px;
+}
+.config-nav .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .opts-sil { grid-template-columns: 1fr; }
+  .opts-fab { grid-template-columns: repeat(2, 1fr); }
+  .opts-size { grid-template-columns: repeat(4, 1fr); }
+  .review-grid { grid-template-columns: 1fr; }
+  .config-progress .crumb .t { font-size: 12px; }
+  .config-body .step h2 { font-size: 30px; }
+}

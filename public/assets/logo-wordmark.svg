@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64">
+  
+  <text x="0" y="40" class="kanji" font-size="36">珍光</text>
+  <line x1="86" y1="14" x2="86" y2="46" stroke="#000000" stroke-width="1"></line>
+  <text x="98" y="28" class="latin" font-size="14">JINKO</text>
+  <text x="98" y="46" class="meta" font-size="9">SEMI-ORDER TAILORING</text>
+</svg>

@@ -1,0 +1,512 @@
+/* =============================================================
+   Admin · inventory page styling.
+   Matches the JINKO design tokens — kicker / mono labels /
+   hairline tables.
+   ============================================================= */
+
+.admin-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 48px 96px;
+}
+
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+.admin-head h1 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--indigo-900);
+}
+.admin-head .kicker { display: block; margin-bottom: 12px; }
+.admin-head .meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+/* ---------- Add / edit form ---------- */
+.admin-form {
+  border: 1px solid var(--line-strong);
+  padding: 32px;
+  background: var(--natural-100);
+  margin-bottom: 48px;
+}
+.admin-form .kicker { display: block; margin-bottom: 16px; }
+.admin-form h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 24px;
+  color: var(--indigo-900);
+}
+.admin-form .row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.admin-form .row:last-of-type { border-bottom: 0; }
+.admin-form label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  padding-top: 8px;
+}
+.admin-form input[type="text"],
+.admin-form input[type="number"],
+.admin-form textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--indigo-900);
+  padding: 8px 0;
+  resize: vertical;
+}
+.admin-form input:focus,
+.admin-form textarea:focus {
+  outline: none;
+  border-bottom-color: var(--indigo-900);
+}
+.admin-form textarea { min-height: 80px; }
+
+.admin-form .file-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.admin-form .file-row input[type="file"] {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-700);
+}
+.admin-form .preview {
+  width: 96px;
+  height: 96px;
+  background: var(--natural-200) center / cover no-repeat;
+  border: 1px solid var(--line);
+}
+
+.admin-form .actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+.admin-form .error {
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* ---------- Inventory list ---------- */
+.admin-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+.admin-list-head h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0;
+  color: var(--indigo-900);
+}
+.admin-list-head .count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.admin-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.admin-item {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--natural-100);
+  display: flex;
+  flex-direction: column;
+}
+.admin-item .item-x {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--natural-100);
+  color: var(--ink-700);
+  cursor: pointer;
+}
+.admin-item .item-x:hover {
+  background: #000000;
+  border-color: #000000;
+  color: #fff;
+}
+.admin-item .photo {
+  aspect-ratio: 4 / 3;
+  background: var(--natural-200) center / cover no-repeat;
+  border-bottom: 1px solid var(--line);
+}
+.admin-item .photo.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-300);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.admin-item .body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.admin-item .name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--indigo-900);
+  margin: 0;
+  line-height: 1.3;
+}
+.admin-item .qty {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  display: flex;
+  justify-content: space-between;
+}
+.admin-item .qty .v { color: var(--indigo-900); }
+.admin-item .notes {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-700);
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+.admin-item .meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+.admin-item .item-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.admin-item .item-actions button {
+  flex: 1;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--indigo-900);
+  cursor: pointer;
+  transition: background var(--dur-micro) var(--ease-out);
+}
+.admin-item .item-actions button:hover {
+  background: var(--indigo-100);
+}
+.admin-item .item-actions button.danger:hover {
+  background: #F4F4F4;
+  border-color: #000000;
+  color: #000000;
+}
+
+/* ---------- Empty state ---------- */
+.admin-empty {
+  border: 1px dashed var(--line-strong);
+  padding: 64px 32px;
+  text-align: center;
+  color: var(--ink-500);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+/* ---------- Buttons inside admin (reuse global .btn) ---------- */
+.admin-wrap .btn { font-size: 13px; padding: 10px 20px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .admin-wrap { padding: 32px 20px 64px; }
+  .admin-head { flex-direction: column; gap: 16px; }
+  .admin-head h1 { font-size: 36px; }
+  .admin-form { padding: 20px; }
+  .admin-form .row { grid-template-columns: 1fr; gap: 8px; }
+  .admin-form .actions { justify-content: stretch; }
+  .admin-form .actions .btn { flex: 1; }
+  .admin-list { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (max-width: 480px) {
+  .admin-list { grid-template-columns: 1fr; }
+}
+
+/* ---------- Admin nav (Inventory / Orders) ---------- */
+.admin-nav {
+  display: flex;
+  gap: 18px;
+  margin: 10px 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.admin-nav a { color: var(--ink-500); text-decoration: none; }
+.admin-nav a:hover { color: var(--indigo-900); }
+.admin-nav a.active { color: var(--indigo-900); border-bottom: 1px solid var(--indigo-900); padding-bottom: 2px; }
+
+/* ---------- Orders ---------- */
+.order-card {
+  border: 1px solid var(--line);
+  background: var(--natural-100);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.order-card .top {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.order-card .oid {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--indigo-900);
+}
+.order-card .when { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); }
+.order-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-700);
+}
+.order-badge.paid { background: var(--indigo-900); color: var(--natural-100); border-color: var(--indigo-900); }
+
+.order-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+.order-grid h4 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin: 0 0 10px;
+}
+.order-items .li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 14px; }
+.order-tot { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.order-tot .li { display: flex; justify-content: space-between; padding: 2px 0; font-size: 13px; color: var(--ink-700); }
+.order-tot .li.big { font-weight: 600; font-size: 15px; color: var(--indigo-900); }
+.order-cust div { font-size: 14px; padding: 3px 0; }
+.order-cust .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-500); }
+
+@media (max-width: 720px) {
+  .order-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ---------- Fabrics admin ---------- */
+.fabric-admin-list { display: flex; flex-direction: column; gap: 16px; }
+.fabric-row {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--natural-100);
+  padding: 16px;
+}
+.fabric-row .swatch {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--natural-200);
+}
+.fabric-row .info h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--indigo-900);
+}
+.fabric-row .info .sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-500);
+}
+.fabric-row .controls { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+.fabric-field { display: flex; flex-direction: column; gap: 4px; }
+.fabric-field label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.fabric-field input[type='number'] {
+  width: 110px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.fabric-field input[type='file'] { font-size: 12px; max-width: 180px; }
+.fabric-row .msg { font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); }
+
+@media (max-width: 720px) {
+  .fabric-row { grid-template-columns: 64px 1fr; }
+  .fabric-row .swatch { width: 64px; height: 64px; }
+  .fabric-row .controls { grid-column: 1 / -1; }
+}
+
+/* ---------- Fabrics CRUD (create/edit/delete) ---------- */
+.fabric-edit-list { display: flex; flex-direction: column; gap: 20px; }
+.fabric-edit {
+  position: relative;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  border: 1px solid var(--line);
+  background: var(--natural-100);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.fabric-edit .fe-photo { display: flex; flex-direction: column; gap: 8px; }
+.fabric-edit .fe-photo img,
+.fabric-edit .fe-photo .ph {
+  width: 160px; height: 160px; object-fit: cover;
+  border: 1px solid var(--line); background: var(--natural-200);
+}
+.fabric-edit .fe-photo .ph {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-300); font-family: var(--font-mono); font-size: 11px;
+}
+.fe-file {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-500); cursor: pointer;
+}
+.fe-file input { display: block; font-size: 11px; margin-top: 4px; }
+.fe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+.fe-grid label {
+  display: flex; flex-direction: column; gap: 4px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-500);
+}
+.fe-grid input {
+  padding: 8px 10px; border: 1px solid var(--line-strong);
+  font-family: var(--font-body); font-size: 14px; color: var(--ink-900);
+}
+.fe-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.fe-actions .msg { font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); }
+
+@media (max-width: 720px) {
+  .fabric-edit { grid-template-columns: 1fr; }
+  .fabric-edit .fe-photo img, .fabric-edit .fe-photo .ph { width: 100%; height: 200px; }
+  .fe-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Admin hub (index page) ---------- */
+.admin-hub {
+  min-height: 100vh;
+  background: #FAFAFA;
+  padding: 64px 48px;
+  font-family: system-ui, sans-serif;
+}
+.admin-hub__inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.admin-hub__label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B0B0B0;
+  margin-bottom: 8px;
+}
+.admin-hub__title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #0A0A0A;
+  margin: 0 0 48px;
+}
+.admin-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.admin-hub__tile {
+  display: block;
+  background: #fff;
+  border: 1px solid #E6E6E6;
+  border-radius: 6px;
+  padding: 32px 28px;
+  text-decoration: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.admin-hub__tile:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-color: #E0E0E0;
+}
+.admin-hub__icon {
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.admin-hub__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0A0A0A;
+  margin-bottom: 6px;
+}
+.admin-hub__sub {
+  font-size: 13px;
+  color: #6B6B6B;
+  line-height: 1.5;
+}

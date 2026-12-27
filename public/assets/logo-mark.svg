@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <circle cx="48" cy="48" r="46" fill="#000000"></circle>
+  <circle cx="48" cy="48" r="42" fill="none" stroke="#FFFFFF" stroke-width="0.5" opacity="0.4"></circle>
+  <text x="48" y="62" text-anchor="middle" font-family="&#39;Noto Serif TC&#39;, &#39;Noto Serif JP&#39;, serif" font-weight="500" font-size="44" fill="#FFFFFF">珍</text>
+</svg>
