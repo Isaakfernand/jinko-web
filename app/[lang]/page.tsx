@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { OrderLabel } from '@/components/OrderLabel';
 import { SILHOUETTES, computePrice, fmt, galleryImageSrc, t, type Lang } from '@/lib/catalog';
+import { campaignImage, campaignNote } from '@/lib/campaign';
 import { getFabrics } from '@/lib/fabrics';
 import { getGalleries } from '@/lib/galleries';
 import { SITE_ORIGIN, pageMetadata } from '@/lib/seo';
@@ -27,12 +28,8 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
   const cuts = SILHOUETTES.map((s) => ({
     id: s.id, slug: s.slug, name: t(s.name, lang), tagline: t(s.tagline, lang),
     image: galleryImageSrc(galleries[s.id]?.[0] || s.hero),
-    // The hero already shows the first photograph, so use the second here.
-    second: galleryImageSrc(galleries[s.id]?.[1] || galleries[s.id]?.[0] || s.hero),
     from: Math.min(...fabrics.map((f) => computePrice({ silhouette: s.id, fabric: f.id, currency: cur, fabrics }).total)),
   }));
-  // The sharpest portrait in the gallery; falls back to the bundled one.
-  const lead = galleryImageSrc(galleries['standing-collar']?.find((p) => p.includes('mqi6appz')) || 'model-standing-collar-1.jpg');
   const least = fabrics.length ? settle(Math.min(...cuts.map((c) => c.from))) : null;
 
   return (
@@ -48,7 +45,8 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
           <p>{en ? 'Jackets made to order in Japan, from Italian mill cloth.' : '選用義大利名廠布料，於日本接單製作。'}</p>
           <p><a className="btn" href="#order">{en ? 'Begin an order' : '開始訂製'}</a></p>
         </div>
-        <div className="hero-photo"><Image src={lead} alt={en ? 'A standing collar jacket, worn over a navy sweater' : '立領外套，內搭深藍毛衣'} fill priority sizes="(max-width: 860px) 100vw, 52vw" /></div>
+        <div className="hero-photo"><Image src={campaignImage('standing-collar')} alt={en ? 'A standing collar jacket in grey stripe, worn open over a black sweater' : '灰色條紋立領外套，內搭黑色毛衣'} fill priority sizes="(max-width: 860px) 100vw, 52vw" /></div>
+        <p className="image-note">{campaignNote(lang)}</p>
       </section>
 
       {fabrics.length > 0
@@ -58,12 +56,13 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
       <section className="cuts" aria-label={en ? 'Jackets' : '外套'}>
         {cuts.map((c) => (
           <Link key={c.id} href={`/${lang}/jacket/${c.slug}`} className="cut">
-            <div className="cut-photo"><Image src={c.second} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" /></div>
+            <div className="cut-photo"><Image src={campaignImage(c.id)} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" /></div>
             <h2>{c.name}</h2>
             <p>{c.tagline}</p>
             {fabrics.length > 0 && <p className="price">{en ? `From ${fmt(c.from, cur)}` : `${fmt(c.from, cur)} 起`}</p>}
           </Link>
         ))}
+        <p className="image-note">{campaignNote(lang)}</p>
       </section>
 
       <section className="weeks">

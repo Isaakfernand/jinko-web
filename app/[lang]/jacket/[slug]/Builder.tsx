@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { SILHOUETTES, SIZES, computePrice, fmt, silById, t, type FabricView, type Lang } from '@/lib/catalog';
+import { campaignImage, campaignNote } from '@/lib/campaign';
 import { useCart } from '@/lib/cart';
 import { EMAIL, FIT, FIT_RANGE, LININGS, STANDARD, fitChanges, settle, type FitKey } from '@/lib/terms';
 
@@ -38,9 +39,13 @@ export function Builder({ lang, silId, fabrics, photos, cloth: startCloth, start
         <figure className="wide">
           <Image key={cloth.id} src={cloth.image} alt={`${cloth.mill} ${t(cloth.name, lang)}`} fill priority sizes="(max-width: 860px) 100vw, 58vw" />
         </figure>
+        <figure className="wide tall">
+          <Image src={campaignImage(silId)} alt={t(sil.name, lang)} fill sizes="(max-width: 860px) 100vw, 58vw" priority />
+        </figure>
+        <p className="image-note">{campaignNote(lang)}</p>
         {photos.slice(0, 4).map((p, i) => (
           <figure key={p} className={i === 0 && Math.min(photos.length, 4) % 2 ? 'wide tall' : ''}>
-            <Image src={p} alt={t(sil.name, lang)} fill sizes="(max-width: 860px) 100vw, 58vw" priority={i === 0} />
+            <Image src={p} alt={t(sil.name, lang)} fill sizes="(max-width: 860px) 100vw, 58vw" />
           </figure>
         ))}
         <p>{en ? 'Photographs show the cut. Yours is made in the cloth you choose.' : '照片僅示範版型，您的外套以所選布料製作。'}</p>
