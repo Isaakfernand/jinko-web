@@ -424,3 +424,19 @@
     grid-template-columns: repeat(3, 1fr) !important;
   }
 }
+
+/* ---------- Header: two rows on phones ----------
+   Brand and icons on the first row, the three nav links on the second,
+   so the wordmark no longer wraps and no link is cut off. */
+@media (max-width: 768px) {
+  .site-header {
+    grid-template-columns: 1fr auto !important;
+    grid-template-areas: "brand right" "nav nav";
+    height: auto !important;
+    row-gap: 0 !important;
+  }
+  .site-header .brand { grid-area: brand; white-space: nowrap; padding: 14px 0; font-size: 20px !important; }
+  .site-header .right { grid-area: right; }
+  .site-header .nav { grid-area: nav; gap: 28px !important; border-top: 1px solid var(--line); overflow-x: visible; }
+  .site-header .nav a { padding: 12px 0 !important; font-size: 13px !important; }
+}
