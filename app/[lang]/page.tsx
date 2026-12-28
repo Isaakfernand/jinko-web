@@ -31,6 +31,8 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
     second: galleryImageSrc(galleries[s.id]?.[1] || galleries[s.id]?.[0] || s.hero),
     from: Math.min(...fabrics.map((f) => computePrice({ silhouette: s.id, fabric: f.id, currency: cur, fabrics }).total)),
   }));
+  // The sharpest portrait in the gallery; falls back to the bundled one.
+  const lead = galleryImageSrc(galleries['standing-collar']?.find((p) => p.includes('mqi6appz')) || 'model-standing-collar-1.jpg');
   const least = fabrics.length ? settle(Math.min(...cuts.map((c) => c.from))) : null;
 
   return (
@@ -39,6 +41,15 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
         '@context': 'https://schema.org', '@type': 'Organization', name: 'JINKO', alternateName: '珍光', url: SITE_ORIGIN,
         logo: `${SITE_ORIGIN}/assets/logo-mark.svg`, email: EMAIL, address: { '@type': 'PostalAddress', addressCountry: 'JP' },
       }) }} />
+
+      <section className="hero">
+        <div className="hero-text">
+          <h1>{en ? 'One jacket, made for you.' : <>一件外套，<br />只為您而做。</>}</h1>
+          <p>{en ? 'Jackets made to order in Japan, from Italian mill cloth.' : '選用義大利名廠布料，於日本接單製作。'}</p>
+          <p><a className="btn" href="#order">{en ? 'Begin an order' : '開始訂製'}</a></p>
+        </div>
+        <div className="hero-photo"><Image src={lead} alt={en ? 'A standing collar jacket, worn over a navy sweater' : '立領外套，內搭深藍毛衣'} fill priority sizes="(max-width: 860px) 100vw, 52vw" /></div>
+      </section>
 
       {fabrics.length > 0
         ? <OrderLabel lang={lang} cuts={cuts} fabrics={fabrics} window={when.window} />
@@ -58,19 +69,19 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
       <section className="weeks">
         <h2>{en ? 'If you order today' : '如果今天下單'}</h2>
         <ol className="tape">
-          <li style={{ ['--at' as string]: 0 }}>
+          <li>
             <b>{when.today}</b>
             <span>{en ? `You pay 30%${least ? `, from ${fmt(least.deposit, cur)}` : ''}. Your cloth is set aside.` : `付三成訂金${least ? `，${fmt(least.deposit, cur)} 起` : ''}，布料為您留起。`}</span>
           </li>
-          <li style={{ ['--at' as string]: 1 }}>
+          <li>
             <b>{en ? 'One week in' : '一週後'}</b>
             <span>{en ? 'We cut your cloth. After this the order cannot be cancelled.' : '開始裁布，此後不能取消。'}</span>
           </li>
-          <li style={{ ['--at' as string]: 5 }}>
+          <li>
             <b>{en ? 'When it is finished' : '完成時'}</b>
             <span>{en ? 'You get a link to pay the rest, and we ship by DHL.' : '收到付款連結，結清餘款後由 DHL 寄出。'}</span>
           </li>
-          <li style={{ ['--at' as string]: 6 }}>
+          <li>
             <b>{when.window}</b>
             <span>{en ? 'It arrives. You have 14 days to ask for a free alteration.' : '外套送達。十四日內可免費修改一次。'}</span>
           </li>
@@ -81,15 +92,15 @@ export default async function Home({ params: { lang } }: { params: { lang: Lang 
         <section className="cloths" aria-label={en ? 'Cloth' : '布料'}>
           {fabrics.slice(0, 6).map((f) => (
             <Link key={f.id} href={`/${lang}/fabrics#${f.id}`} className="cloth">
-              <Image src={f.image} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" />
-              <span><b>{f.mill}</b> {t(f.name, lang)}{f.weight ? (en ? `, ${f.weight} g` : `，${f.weight} 克`) : ''}</span>
+              <div><Image src={f.image} alt="" fill sizes="(max-width: 860px) 100vw, 45vw" /></div>
+              <span><b>{t(f.name, lang)}</b> {f.mill}{f.weight ? (en ? `, ${f.weight} g` : `，${f.weight} 克`) : ''}</span>
             </Link>
           ))}
         </section>
       )}
 
       <section className="plain">
-        <h2>{en ? 'Bought online, so the fit has to be fixable.' : '網上訂製，合不合身要有保障。'}</h2>
+        <h2>{en ? 'The fit is our responsibility.' : '合身，是我們的責任。'}</h2>
         <div>
           <p>{en
             ? 'Choose a size, then change the shoulder, chest, sleeve, length, hem or waist by half a centimetre at a time. If you own a jacket that already fits, post it to us and we will copy its measurements and send it back.'

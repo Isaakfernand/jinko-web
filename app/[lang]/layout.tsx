@@ -3,7 +3,9 @@ import { isLang } from '@/lib/i18n';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 
-import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/noto-serif-tc/wght.css';
 import '@fontsource-variable/noto-sans-tc/wght.css';
 import '@/styles/site.css';
 

@@ -23,6 +23,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
         {l('/contact', en ? 'Contact' : '聯絡')}
         {l('/terms', en ? 'Terms and privacy' : '條款與隱私')}
       </ul>
+      <p className="foot-mark" aria-hidden="true">JINKO</p>
       <p className="foot-legal">{en ? '© 2026 Jinko Tailoring Co., Ltd.' : '© 2026 珍光半訂製有限公司'}</p>
     </footer>
   );

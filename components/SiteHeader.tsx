@@ -17,7 +17,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   return (
     <header className="head">
       <Link className="head-mark" href={`/${lang}`} aria-label={en ? 'Jinko, home' : '珍光，首頁'}>
-        Jinko<span lang="zh-Hant">珍光</span>
+        JINKO
       </Link>
       <nav aria-label={en ? 'Main' : '主選單'}>
         {nav.map((l) => (

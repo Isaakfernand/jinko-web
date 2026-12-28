@@ -1,7 +1,7 @@
 'use client';
 
-/* The homepage hero. The page is the cloth; the order is a sentence woven
-   into a label sewn onto it. Changing a word changes the cloth or the cut. */
+/* The order as a sentence. Changing a word changes the photographs, the
+   price and the dates. */
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -54,27 +54,25 @@ export function OrderLabel({ lang, cuts, fabrics, window }: { lang: Lang; cuts: 
   );
 
   return (
-    <section className="bench">
-      <div className="bench-cloth">
-        <Image key={cloth.id} src={cloth.image} alt={`${cloth.mill} ${t(cloth.name, lang)}`} fill priority sizes="(max-width: 860px) 100vw, 66vw" />
-      </div>
-      <div className="bench-cut">
-        <Image key={cut.id} src={cut.image} alt={cut.name} fill priority sizes="(max-width: 860px) 100vw, 34vw" />
-      </div>
-      <form className="label" onSubmit={(e) => { e.preventDefault(); router.push(`/${lang}/jacket/${cut.slug}?cloth=${encodeURIComponent(clothId)}&size=${size}`); }}>
-        <h1>
+    <section className="order" id="order">
+      <form className="order-form" onSubmit={(e) => { e.preventDefault(); router.push(`/${lang}/jacket/${cut.slug}?cloth=${encodeURIComponent(clothId)}&size=${size}`); }}>
+        <h2>
           {en
             ? <>Make me a {cutWord} in {clothWord}, size {sizeWord}.</>
             : <>請為我做一件{cutWord}，用{clothWord}，尺碼{sizeWord}。</>}
-        </h1>
+        </h2>
         <p>
           {en
             ? <>{fmt(price, cur)}. Pay {fmt(deposit, cur)} today. Made in Japan, arriving {window}.</>
             : <>{fmt(price, cur)}。今日付 {fmt(deposit, cur)}，於日本製作，{window} 送達。</>}
         </p>
-        <button className="btn btn-gold" type="submit">{en ? 'Order this jacket' : '訂這件外套'}</button>
-        <small>{en ? 'The photograph shows the cut. Yours is made in the cloth you choose.' : '照片僅示範版型，您的外套以所選布料製作。'}</small>
+        <button className="btn" type="submit">{en ? 'Order this jacket' : '訂這件外套'}</button>
       </form>
+      <figure className="order-photos">
+        <div><Image key={cloth.id} src={cloth.image} alt={`${cloth.mill} ${t(cloth.name, lang)}`} fill sizes="(max-width: 860px) 110vw, 85vw" /></div>
+        <div><Image key={cut.id} src={cut.image} alt={cut.name} fill sizes="(max-width: 860px) 50vw, 40vw" /></div>
+        <figcaption>{en ? 'Left, your cloth. Right, the cut. Yours is made in the cloth you choose.' : '左為所選布料，右為版型。您的外套以所選布料製作。'}</figcaption>
+      </figure>
     </section>
   );
 }

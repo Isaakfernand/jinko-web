@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   icons: { icon: '/assets/logo-mark.svg' },
 };
 
-export const viewport: Viewport = { themeColor: '#0f2f27' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = (await headers()).get('x-jinko-lang') || 'zh-Hant';

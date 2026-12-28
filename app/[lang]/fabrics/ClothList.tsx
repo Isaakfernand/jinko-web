@@ -53,7 +53,7 @@ export function ClothList({ lang, fabrics }: { lang: Lang; fabrics: FabricView[]
       {picks.length > 0 && (
         <div className="swatch-bar" role="status">
           <span>{en ? `${picks.length} of ${MAX}: ` : `已選 ${picks.length}／${MAX}：`}{names.join(en ? ', ' : '、')}</span>
-          <a className="btn btn-gold" href={mail}>{en ? 'Email my request' : '以電郵索取'}</a>
+          <a className="btn" href={mail}>{en ? 'Email my request' : '以電郵索取'}</a>
         </div>
       )}
     </>
