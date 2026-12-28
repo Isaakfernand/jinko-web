@@ -17,11 +17,11 @@ import type { Lang } from './catalog';
 export const SITE_ORIGIN =
   process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://jinkocloths.jp';
 export const SITE_NAME = 'JINKO · 珍光';
-export const OG_IMAGE = '/assets/model-portrait-1.jpg';
+export const OG_IMAGE = '/assets/model-standing-collar-1.jpg';
 
 const DESCRIPTIONS = {
-  zh: '半訂製外套 — 義大利布料，日本工房手工縫製，六至八週送達府上。',
-  en: 'Semi-order tailored jackets — hand-finished in an atelier in Japan, shipped worldwide via DHL.',
+  zh: '選布料、選版型、選尺碼。日本製作，六至八週送達。',
+  en: 'Choose a jacket, a cloth and a size. Made to order in Japan in six to eight weeks.',
 } as const;
 
 interface PageMetaInput {

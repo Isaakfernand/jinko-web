@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-tc": "^6.0.0",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
     "@vercel/kv": "^3.0.0",
     "lucide-react": "0.408.0",
     "next": "14.2.5",

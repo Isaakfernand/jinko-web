@@ -1,52 +1,29 @@
 import Link from 'next/link';
-import type { Lang } from '@/lib/catalog';
-import { strings } from '@/lib/i18n';
+import { SILHOUETTES, t, type Lang } from '@/lib/catalog';
+import { EMAIL } from '@/lib/terms';
 
-interface Props {
-  lang: Lang;
-}
-
-export function SiteFooter({ lang }: Props) {
-  const t = strings(lang);
-  const f = t.footer;
-  const prefix = `/${lang}`;
+export function SiteFooter({ lang }: { lang: Lang }) {
+  const en = lang === 'en';
+  const l = (href: string, label: string) => <li key={href}><Link href={`/${lang}${href}`}>{label}</Link></li>;
   return (
-    <footer className="site-footer">
-      <div className="footer-grid">
-        <div className="brand-block">
-          <div className="kanji">珍光</div>
-          <div className="tag">{f.tag}</div>
-          <div className="desc">{f.desc}</div>
-        </div>
-        <div className="col">
-          <h4>{f.shop}</h4>
-          <ul>
-            {f.columns.shop.map((l) => (
-              <li key={l.href}><Link href={`${prefix}${l.href}`}>{l.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div className="col">
-          <h4>{f.service}</h4>
-          <ul>
-            {f.columns.service.map((l) => (
-              <li key={l.href}><Link href={`${prefix}${l.href}`}>{l.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div className="col">
-          <h4>{f.about}</h4>
-          <ul>
-            {f.columns.about.map((l) => (
-              <li key={l.href}><Link href={`${prefix}${l.href}`}>{l.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="legal">
-        <span>{f.legal}</span>
-        <span>Made and Shipped in Japan</span>
-      </div>
+    <footer className="foot">
+      <p className="foot-ask">
+        {en ? 'Questions before you order?' : '下單前有疑問？'}{' '}
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
+      <ul>{SILHOUETTES.map((s) => l(`/jacket/${s.slug}`, t(s.name, lang)))}{l('/fabrics', en ? 'Cloth' : '布料')}</ul>
+      <ul>
+        {l('/help#ordering', en ? 'Ordering' : '訂購')}
+        {l('/help#sizing', en ? 'Sizing' : '尺碼')}
+        {l('/help#delivery', en ? 'Delivery' : '運送')}
+        {l('/help#care', en ? 'Alterations and care' : '修改與保養')}
+      </ul>
+      <ul>
+        {l('/about', en ? 'About' : '關於珍光')}
+        {l('/contact', en ? 'Contact' : '聯絡')}
+        {l('/terms', en ? 'Terms and privacy' : '條款與隱私')}
+      </ul>
+      <p className="foot-legal">{en ? '© 2026 Jinko Tailoring Co., Ltd.' : '© 2026 珍光半訂製有限公司'}</p>
     </footer>
   );
 }

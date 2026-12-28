@@ -15,21 +15,17 @@
 import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
 import type Stripe from 'stripe';
-import { computePrice, silById, type Currency } from '@/lib/catalog';
-import { savePending, type OrderLineItem, type PendingOrder } from '@/lib/orders';
+import { silById, type Currency } from '@/lib/catalog';
+import { savePending, type PendingOrder } from '@/lib/orders';
 import { getFabrics } from '@/lib/fabrics';
 import { getJinkoStripe } from '@/lib/stripe';
+
+import { canShipTo, priceItems, type BodyItem } from '@/lib/price-items';
+import { settle } from '@/lib/terms';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const TAX_RATE = 0.05;
-
-interface BodyItem {
-  silhouette?: string;
-  fabric?: string;
-  size?: number;
-}
 
 function originOf(req: Request): string {
   const host = req.headers.get('host');
@@ -66,25 +62,20 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'contact email required' }, { status: 400 });
   }
 
+  if (!canShipTo(body.shipping?.region)) {
+    return NextResponse.json({ error: 'Please email us for a delivery quote before ordering.' }, { status: 400 });
+  }
+
   const currency: Currency = body.currency === 'USD' ? 'USD' : 'HKD';
   const lang: 'zh' | 'en' = body.lang === 'en' ? 'en' : 'zh';
   const fabrics = await getFabrics();
 
-  const priced: OrderLineItem[] = items.map((it) => ({
-    silhouette: String(it.silhouette || ''),
-    fabric: String(it.fabric || ''),
-    size: it.size,
-    price: computePrice({
-      silhouette: String(it.silhouette || ''),
-      fabric: String(it.fabric || ''),
-      currency,
-      fabrics,
-    }).total,
-  }));
+  const priced = priceItems(items, currency, fabrics);
+  if (!priced) {
+    return NextResponse.json({ error: 'A cloth or size in your bag is no longer available. Please check your bag.' }, { status: 409 });
+  }
   const subtotal = priced.reduce((s, i) => s + i.price, 0);
-  const tax = Math.round(subtotal * TAX_RATE);
-  const total = subtotal + tax;
-  const deposit = Math.round(total * 0.3);
+  const { tax, total, deposit } = settle(subtotal);
   if (deposit <= 0) {
     return NextResponse.json({ error: 'invalid order total' }, { status: 400 });
   }

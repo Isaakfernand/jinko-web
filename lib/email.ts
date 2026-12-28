@@ -15,6 +15,7 @@
    ============================================================= */
 
 import { fmt, fabById, silById } from './catalog';
+import { LININGS, fitChanges } from './terms';
 import type { Order } from './orders';
 
 type Lang = 'zh' | 'en';
@@ -35,9 +36,11 @@ function itemRows(order: Order, lang: Lang): string {
       const sil = silById(it.silhouette);
       const fab = fabById(it.fabric);
       const name = sil ? sil.name[lang] : it.silhouette;
-      const cloth = fab ? fab.name[lang] : it.fabric;
+      const cloth = it.fabricName?.[lang] || (fab ? fab.name[lang] : it.fabric);
+      const lin = LININGS.find((l) => l.id === it.lining);
+      const extra = [lin ? `${lang === 'en' ? 'lining' : '內裡'}: ${lin.name[lang]}` : '', ...fitChanges(it.size, it.fit, lang)].filter(Boolean).join(', ');
       const size = it.size ? ` · ${lang === 'en' ? 'size' : '尺寸'} ${it.size}` : '';
-      return `<tr><td style="padding:4px 0">${esc(name)} · ${esc(cloth)}${size}</td><td style="padding:4px 0;text-align:right">${fmt(it.price, order.currency)}</td></tr>`;
+      return `<tr><td style="padding:4px 0">${esc(name)} · ${esc(cloth)}${size}${extra ? `<br><span style="color:#666;font-size:13px">${esc(extra)}</span>` : ''}</td><td style="padding:4px 0;text-align:right">${fmt(it.price, order.currency)}</td></tr>`;
     })
     .join('');
 }
@@ -46,11 +49,11 @@ function totalsRows(order: Order, lang: Lang): string {
   const r = (k: string, v: string, big = false) =>
     `<tr><td style="padding:2px 0${big ? ';font-weight:600' : ''}">${k}</td><td style="padding:2px 0;text-align:right${big ? ';font-weight:600' : ''}">${v}</td></tr>`;
   const L = lang === 'en'
-    ? { sub: 'Subtotal', tax: 'Tax', total: 'Total', dep: 'Deposit due now (30%)', bal: 'Balance before shipping' }
-    : { sub: '小計', tax: '稅金', total: '合計', dep: '今日訂金（30%）', bal: '餘款（寄出前）' };
+    ? { sub: 'Subtotal', tax: 'Tax', total: 'Total', dep: 'Deposit (30%)', bal: 'Balance before shipping' }
+    : { sub: '小計', tax: '稅金', total: '合計', dep: '訂金（30%）', bal: '餘款（寄出前）' };
   return [
     r(L.sub, fmt(order.subtotal, order.currency)),
-    r(L.tax, fmt(order.tax, order.currency)),
+    ...(order.tax ? [r(L.tax, fmt(order.tax, order.currency))] : []),
     r(L.total, fmt(order.total, order.currency), true),
     r(L.dep, fmt(order.deposit, order.currency)),
     r(L.bal, fmt(order.total - order.deposit, order.currency)),
@@ -58,18 +61,19 @@ function totalsRows(order: Order, lang: Lang): string {
 }
 
 function customerHtml(order: Order, lang: Lang): string {
+  const paid = order.status === 'deposit_paid';
   const t = lang === 'en'
     ? {
         h: `Order ${order.id} received`,
-        intro: `Thank you, ${esc(order.contact.name)}. Your cloth is reserved at the atelier. We will email you to arrange the 30% deposit — your jacket enters production once that is settled.`,
+        intro: paid ? `Thank you, ${esc(order.contact.name)}. Your deposit has arrived and your cloth is reserved. We will email you when the jacket is finished, with a link to pay the balance.` : `Thank you, ${esc(order.contact.name)}. Your cloth is reserved at the atelier. We will email you to arrange the 30% deposit — your jacket enters production once that is settled.`,
         items: 'Your order',
-        note: 'No card has been charged yet.',
+        note: paid ? '' : 'No card has been charged yet.',
       }
     : {
         h: `已收到訂單 ${order.id}`,
-        intro: `${esc(order.contact.name)} 您好，您的布料已於工房預留。我們將以電郵與您確認 30% 訂金 — 訂金結清後即進入裁製。`,
+        intro: paid ? `${esc(order.contact.name)} 您好，已收到您的訂金，布料已為您預留。外套完成後，我們會來信附上餘款付款連結。` : `${esc(order.contact.name)} 您好，您的布料已於工房預留。我們將以電郵與您確認 30% 訂金 — 訂金結清後即進入裁製。`,
         items: '您的訂單',
-        note: '目前尚未進行任何刷卡扣款。',
+        note: paid ? '' : '目前尚未進行任何刷卡扣款。',
       };
   return `<div style="font-family:system-ui,sans-serif;max-width:560px;color:#1a1a1a">
     <h2 style="font-weight:600">${t.h}</h2>

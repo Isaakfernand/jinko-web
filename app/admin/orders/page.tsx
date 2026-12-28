@@ -5,6 +5,8 @@
 import { listOrders, type Order } from '@/lib/orders';
 import { fabById, fmt, silById } from '@/lib/catalog';
 
+import { LININGS, fitChanges } from '@/lib/terms';
+
 import '@/styles/pages/admin.css';
 
 export const metadata = {
@@ -55,8 +57,10 @@ function OrderCard({ o }: { o: Order }) {
               return (
                 <div className="li" key={i}>
                   <span>
-                    {sil ? sil.name.en : it.silhouette} · {fab ? fab.name.en : it.fabric}
+                    {sil ? sil.name.en : it.silhouette} · {it.fabricName?.en || (fab ? fab.name.en : it.fabric)}
                     {it.size ? ` · size ${it.size}` : ''}
+                    {it.lining ? ` · ${LININGS.find((l) => l.id === it.lining)?.name.en || it.lining} lining` : ''}
+                    {fitChanges(it.size, it.fit, 'en').map((c) => <strong key={c}> · {c}</strong>)}
                   </span>
                   <span>{fmt(it.price, o.currency)}</span>
                 </div>
@@ -65,7 +69,7 @@ function OrderCard({ o }: { o: Order }) {
           </div>
           <div className="order-tot">
             <div className="li"><span>Subtotal</span><span>{fmt(o.subtotal, o.currency)}</span></div>
-            <div className="li"><span>Tax</span><span>{fmt(o.tax, o.currency)}</span></div>
+            {o.tax > 0 && <div className="li"><span>Tax</span><span>{fmt(o.tax, o.currency)}</span></div>}
             <div className="li big"><span>Total</span><span>{fmt(o.total, o.currency)}</span></div>
             <div className="li"><span>Deposit (30%)</span><span>{fmt(o.deposit, o.currency)}</span></div>
             <div className="li"><span>Balance</span><span>{fmt(o.total - o.deposit, o.currency)}</span></div>

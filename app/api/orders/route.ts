@@ -28,21 +28,17 @@
 
 import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
-import { computePrice, type Currency } from '@/lib/catalog';
+import { type Currency } from '@/lib/catalog';
 import { deductForOrder, getFabrics, METRES_PER_JACKET, type OrderLine } from '@/lib/fabrics';
-import { saveOrder, type Order, type OrderLineItem } from '@/lib/orders';
+import { saveOrder, type Order } from '@/lib/orders';
 import { sendOrderEmails } from '@/lib/email';
+
+import { canShipTo, priceItems, type BodyItem } from '@/lib/price-items';
+import { settle } from '@/lib/terms';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const TAX_RATE = 0.05;
-
-interface BodyItem {
-  silhouette?: string;
-  fabric?: string;
-  size?: number;
-}
 
 export async function POST(req: Request) {
   let body: {
@@ -64,6 +60,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'items required' }, { status: 400 });
   }
 
+  if (!canShipTo(body.shipping?.region)) {
+    return NextResponse.json({ error: 'Please email us for a delivery quote before ordering.' }, { status: 400 });
+  }
+
   const currency: Currency = body.currency === 'USD' ? 'USD' : 'HKD';
   const lang = body.lang === 'en' ? 'en' : 'zh';
 
@@ -81,28 +81,19 @@ export async function POST(req: Request) {
   // unreachable) returns clean JSON the client can read, instead of an
   // unhandled 500 that surfaces to the customer as "could not place order".
   try {
+    // Price each line in the order currency.
+    const fabrics = await getFabrics();
+    const priced = priceItems(items, currency, fabrics);
+    if (!priced) {
+      return NextResponse.json({ error: 'A cloth or size in your bag is no longer available. Please check your bag.' }, { status: 409 });
+    }
     const result = await deductForOrder(lines);
     if (!result.ok) {
       return NextResponse.json({ ok: false, error: result.error }, { status: 409 });
     }
 
-    // Price each line in the order currency.
-    const fabrics = await getFabrics();
-    const priced: OrderLineItem[] = items.map((it) => ({
-      silhouette: String(it.silhouette || ''),
-      fabric: String(it.fabric || ''),
-      size: it.size,
-      price: computePrice({
-        silhouette: String(it.silhouette || ''),
-        fabric: String(it.fabric || ''),
-        currency,
-        fabrics,
-      }).total,
-    }));
     const subtotal = priced.reduce((s, i) => s + i.price, 0);
-    const tax = Math.round(subtotal * TAX_RATE);
-    const total = subtotal + tax;
-    const deposit = Math.round(total * 0.3);
+    const { tax, total, deposit } = settle(subtotal);
 
     const orderId =
       'JG-' +

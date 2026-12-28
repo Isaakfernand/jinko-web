@@ -1,24 +1,11 @@
-import { notFound } from 'next/navigation';
-import { SiteHeader } from '@/components/SiteHeader';
-import { SiteFooter } from '@/components/SiteFooter';
-import { CartBody } from './CartBody';
-import { type Lang } from '@/lib/catalog';
-import { isLang } from '@/lib/i18n';
+import { Bag } from './Bag';
+import type { Lang } from '@/lib/catalog';
 import { getFabrics } from '@/lib/fabrics';
-
-import '@/styles/pages/cart.css';
+import { privateMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
+export const generateMetadata = ({ params }: { params: { lang: Lang } }) => privateMetadata(params.lang === 'en' ? 'Bag' : '購物袋');
 
-export default async function CartPage({ params }: { params: { lang: string } }) {
-  if (!isLang(params.lang)) notFound();
-  const lang = params.lang as Lang;
-  const fabrics = await getFabrics();
-  return (
-    <>
-      <SiteHeader lang={lang}  />
-      <CartBody lang={lang} fabrics={fabrics} />
-      <SiteFooter lang={lang} />
-    </>
-  );
+export default async function BagPage({ params: { lang } }: { params: { lang: Lang } }) {
+  return <Bag lang={lang} fabrics={await getFabrics()} />;
 }

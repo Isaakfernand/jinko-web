@@ -21,12 +21,9 @@ export interface Silhouette {
   id: string;
   slug: string;
   name: Bilingual;
-  short: Bilingual;
-  latin: string;
   basePrice: Record<Currency, number>;
   tagline: Bilingual;
   hero: string;
-  tag: Bilingual;
 }
 
 export interface Fabric {
@@ -49,57 +46,40 @@ export interface Size {
   oversize?: boolean;
 }
 
-export interface Combo {
-  id: string;
-  silhouette: string;
-  fabric: string;
-  image: string;
-  name: Bilingual;
-}
-
-/* ---------- Three archetypes ---------- */
+/* ---------- Three cuts ---------- */
 export const SILHOUETTES: Silhouette[] = [
   {
     id: 'standing-collar',
     slug: 'standing-collar',
-    name: { zh: '立領紳士外套', en: 'Standing collar gentleman jacket' },
-    short: { zh: '紳士外套', en: 'Gentleman jacket' },
-    latin: 'italian sport jacket · unstructured',
+    name: { zh: '立領外套', en: 'Standing collar jacket' },
     basePrice: { HKD: 5480, USD: 705 },
     tagline: {
-      zh: '不結構化義式紳士外套 — 軟肩、缺角領、貼袋。',
-      en: 'An unstructured Italian sport jacket — natural shoulder, notch lapel, patch pockets.',
+      zh: '軟身、不加襯墊，立領，附貼袋。可當西裝外套穿，也可配牛仔褲。',
+      en: 'Soft and unstructured, with a standing collar and patch pockets. Wear it like a blazer, or over jeans.',
     },
     hero: 'model-standing-collar-1.jpg',
-    tag: { zh: '本季最受歡迎', en: 'Most ordered' },
   },
   {
     id: 'm-65',
     slug: 'm-65',
     name: { zh: 'M-65 野戰外套', en: 'M-65 field jacket' },
-    short: { zh: '野戰外套', en: 'Field jacket' },
-    latin: 'four-pocket field jacket',
     basePrice: { HKD: 4040, USD: 520 },
     tagline: {
-      zh: '源於 1960 年代美軍野戰夾克 — 四口袋、立領、可拆內襯。',
-      en: 'After the 1965 US-Army field jacket — four pockets, standcollar, detachable liner.',
+      zh: '1965 年美軍野戰外套的四口袋版型，改用西裝布料裁製。',
+      en: 'The four-pocket US Army field jacket of 1965, cut in suiting cloth.',
     },
-    hero: 'model-detail-1.jpg',
-    tag: { zh: '本季新作', en: 'New this season' },
+    hero: 'model-standing-collar-2.jpg',
   },
   {
     id: 'bomber',
     slug: 'bomber',
-    name: { zh: '飛行外套', en: 'Bomber flight jacket' },
-    short: { zh: '飛行外套', en: 'Flight jacket' },
-    latin: 'ma-1 silhouette · ribbed cuffs',
+    name: { zh: '飛行外套', en: 'Bomber jacket' },
     basePrice: { HKD: 4500, USD: 580 },
     tagline: {
-      zh: 'MA-1 飛行夾克版型 — 羅紋袖口與下擺、雙拉鏈門襟。',
-      en: 'Cut to the MA-1 silhouette — ribbed cuffs and hem, double-zip placket.',
+      zh: '短身拉鏈外套，袖口與下擺收束。',
+      en: 'A short zip jacket, gathered at the cuffs and hem.',
     },
-    hero: 'craft-detail.jpg',
-    tag: { zh: '', en: '' },
+    hero: 'worn-mandarin-jacket.png',
   },
 ];
 
@@ -187,24 +167,10 @@ export const SIZES: Size[] = [
   { num: 56, eu: '3XL', oversize: true },
 ];
 
-/* ---------- Curated combinations ---------- */
-export const COMBOS: Combo[] = [
-  { id: 'navy-windowpane',     silhouette: 'standing-collar', fabric: 'indigo-twill',     image: 'model-portrait-1.jpg',     name: { zh: '紺青窗格外套',   en: 'Navy Windowpane Jacket' } },
-  { id: 'olive-cashmere',      silhouette: 'standing-collar', fabric: 'bengara-wool',     image: 'finished-olive.jpg',       name: { zh: '橄欖羊絨外套',   en: 'Olive Cashmere Jacket' } },
-  { id: 'charcoal-flannel',    silhouette: 'standing-collar', fabric: 'charcoal-flannel', image: 'craft-detail.jpg',         name: { zh: '炭灰法蘭絨外套', en: 'Charcoal Flannel Jacket' } },
-  { id: 'olive-field',         silhouette: 'm-65',     fabric: 'stone-wool',       image: 'model-detail-1.jpg',       name: { zh: '橄色野戰外套',   en: 'Olive Field Jacket' } },
-  { id: 'ink-field',           silhouette: 'm-65',     fabric: 'ink-worsted',      image: 'hero-atelier.jpg',         name: { zh: '墨黑野戰外套',   en: 'Ink Field Jacket' } },
-  { id: 'natural-field',       silhouette: 'm-65',     fabric: 'natural-linen',    image: 'model-portrait-2.jpg',     name: { zh: '本色亞麻野戰',   en: 'Natural Linen Field' } },
-  { id: 'black-bomber',        silhouette: 'bomber',   fabric: 'ink-worsted',      image: 'worn-mandarin-jacket.png', name: { zh: '黑色飛行外套',   en: 'Black Bomber Jacket' } },
-  { id: 'indigo-bomber',       silhouette: 'bomber',   fabric: 'indigo-twill',     image: 'model-standing-collar-2.jpg',     name: { zh: '紺青飛行外套',   en: 'Indigo Bomber Jacket' } },
-  { id: 'navy-hopsack-bomber', silhouette: 'bomber',   fabric: 'navy-hopsack',     image: 'model-portrait-2.jpg',     name: { zh: '深藍粗紋飛行',   en: 'Navy Hopsack Bomber' } },
-];
-
 /* ---------- helpers ---------- */
 export const silById = (id: string) => SILHOUETTES.find((s) => s.id === id);
 export const silBySlug = (slug: string) => SILHOUETTES.find((s) => s.slug === slug);
 export const fabById = (id: string) => FABRICS.find((f) => f.id === id);
-export const comboById = (id: string) => COMBOS.find((c) => c.id === id);
 
 export interface PriceBreakdown {
   base: number;
@@ -221,40 +187,6 @@ export interface PriceBreakdown {
  * for UI display only. No money moves through this function — payment
  * capture is deliberately out of scope for the current build pass.
  */
-/* ---------- Catalog overrides (admin-editable, stored in KV) ---------- */
-
-/** Per-fabric admin overrides: a swatch photo and/or a price adjustment. */
-export interface FabricOverride {
-  /** Absolute URL (e.g. /api/uploads/<name>) replacing the default swatch. */
-  photo?: string;
-  deltaHKD?: number;
-  deltaUSD?: number;
-}
-export type FabricOverrides = Record<string, FabricOverride>;
-
-/** Fabric price adjustment, preferring an admin override when present. */
-export function fabricDelta(
-  fabricId: string,
-  currency: Currency,
-  overrides?: FabricOverrides
-): number {
-  const ov = overrides?.[fabricId];
-  if (ov) {
-    const v = currency === 'USD' ? ov.deltaUSD : ov.deltaHKD;
-    if (typeof v === 'number') return v;
-  }
-  const fab = fabById(fabricId);
-  return fab ? fab.delta[currency] || 0 : 0;
-}
-
-/** Fabric swatch image URL, preferring an admin-uploaded photo when present. */
-export function fabricImage(fabricId: string, overrides?: FabricOverrides): string {
-  const ov = overrides?.[fabricId];
-  if (ov?.photo) return ov.photo;
-  const fab = fabById(fabricId);
-  return fab ? assetPath(fab.image) : '';
-}
-
 /** Minimal fabric shape needed for pricing (the dynamic store provides this). */
 export interface PriceableFabric {
   id: string;

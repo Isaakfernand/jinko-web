@@ -2,20 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SILHOUETTES } from '@/lib/catalog';
 import { SITE_ORIGIN } from '@/lib/seo';
 
-const STATIC_PATHS = [
-  '',
-  '/shop',
-  '/fabrics',
-  '/cart',
-  '/checkout',
-  '/about',
-  '/process',
-  '/alterations',
-  '/faq',
-  '/shipping',
-  '/contact',
-  '/terms',
-];
+const STATIC_PATHS = ['', '/shop', '/fabrics', '/help', '/about', '/contact', '/terms'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

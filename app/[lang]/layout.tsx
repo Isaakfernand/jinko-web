@@ -1,23 +1,19 @@
 import { notFound } from 'next/navigation';
-import { isLang, LANGS } from '@/lib/i18n';
-import type { Lang } from '@/lib/catalog';
+import { isLang } from '@/lib/i18n';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
 
-export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
-}
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/noto-sans-tc/wght.css';
+import '@/styles/site.css';
 
-export default function LangLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { lang: string };
-}) {
+export default function LangLayout({ children, params }: { children: React.ReactNode; params: { lang: string } }) {
   if (!isLang(params.lang)) notFound();
-  // The body lang attribute is set on the <html> root in app/layout.tsx;
-  // we render only the locale-scoped page content here. Real <html lang>
-  // attribute switching is handled by middleware in a later pass.
-  return <>{children}</>;
+  return (
+    <div className="site" data-lang={params.lang}>
+      <SiteHeader lang={params.lang} />
+      <main>{children}</main>
+      <SiteFooter lang={params.lang} />
+    </div>
+  );
 }
-
-export type LangParams = { params: { lang: Lang } };

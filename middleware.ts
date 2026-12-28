@@ -16,7 +16,6 @@ function isProtected(path: string): boolean {
     path.startsWith('/admin') ||
     path.startsWith('/api/inventory') ||
     path.startsWith('/api/fabrics') ||
-    path.startsWith('/api/styles') ||
     path.startsWith('/api/galleries')
   );
 }
@@ -66,7 +65,6 @@ export const config = {
     // Admin write APIs must run through the auth gate too
     '/api/inventory/:path*',
     '/api/fabrics/:path*',
-    '/api/styles/:path*',
     '/api/galleries/:path*',
   ],
 };

@@ -13,12 +13,17 @@
    ============================================================= */
 
 import { kv } from '@vercel/kv';
-import { type Currency } from './catalog';
+import { type Bilingual, type Currency } from './catalog';
 
 export interface OrderLineItem {
   silhouette: string;
   fabric: string;
+  /** Cloth name at time of order, so later edits in admin don't rewrite it. */
+  fabricName?: Bilingual;
   size?: number;
+  lining?: string;
+  /** Finished garment measurements in cm, including the customer's changes. */
+  fit?: Record<string, number>;
   /** Unit price in the order currency, at time of order. */
   price: number;
 }

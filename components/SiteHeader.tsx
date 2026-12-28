@@ -2,80 +2,38 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, ShoppingBag, User } from 'lucide-react';
 import { peerUrl, type Lang } from '@/lib/catalog';
-import { strings } from '@/lib/i18n';
 import { useCartCount } from '@/lib/cart';
 
-type NavKey = 'jackets' | 'fabrics' | 'about' | null;
-
-interface Props {
-  lang: Lang;
-  active?: NavKey;
-}
-
-/**
- * Shared header — three-item nav, brand mark, language switch,
- * search/account/cart icons. The language switcher always links to
- * the peer URL in the other locale (per spec, never just the homepage).
- */
-export function SiteHeader({ lang, active }: Props) {
-  const pathname = usePathname();
-  const t = strings(lang);
-  const cartCount = useCartCount();
-  const peer = peerUrl(pathname || `/${lang}`, lang);
-
-  const navLink = (key: NavKey, href: string, label: string) => (
-    <Link
-      href={href}
-      className={active === key ? 'active' : ''}
-      aria-current={active === key ? 'page' : undefined}
-    >
-      {label}
-    </Link>
-  );
-
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const path = usePathname() || `/${lang}`;
+  const n = useCartCount();
+  const en = lang === 'en';
+  const nav = [
+    { href: `/${lang}/shop`, label: en ? 'Jackets' : '外套', also: `/${lang}/jacket` },
+    { href: `/${lang}/fabrics`, label: en ? 'Cloth' : '布料' },
+    { href: `/${lang}/help`, label: en ? 'Help' : '說明' },
+  ];
   return (
-    <>
-      <header className="site-header">
-        <nav className="nav">
-          {navLink('jackets', `/${lang}/shop`, t.nav.jackets)}
-          {navLink('fabrics', `/${lang}/fabrics`, t.nav.fabrics)}
-          {navLink('about', `/${lang}/about`, t.nav.about)}
-        </nav>
-        <div className="brand">
-          <Link href={`/${lang}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-            珍光
+    <header className="head">
+      <Link className="head-mark" href={`/${lang}`} aria-label={en ? 'Jinko, home' : '珍光，首頁'}>
+        Jinko<span lang="zh-Hant">珍光</span>
+      </Link>
+      <nav aria-label={en ? 'Main' : '主選單'}>
+        {nav.map((l) => (
+          <Link key={l.href} href={l.href} aria-current={path.startsWith(l.href) || (l.also && path.startsWith(l.also)) ? 'page' : undefined}>
+            {l.label}
           </Link>
-        </div>
-        <div className="right">
-          <div className="lang" aria-label="locale switcher">
-            {lang === 'en' ? (
-              <>
-                <Link href={peer}>中</Link>
-                <span className="sep">/</span>
-                <span className="active">EN</span>
-              </>
-            ) : (
-              <>
-                <span className="active">中</span>
-                <span className="sep">/</span>
-                <Link href={peer}>EN</Link>
-              </>
-            )}
-          </div>
-          <button className="icon-btn" aria-label={t.nav.search} type="button">
-            <Search size={18} />
-          </button>
-          <Link className="icon-btn" href={`/${lang}/account`} aria-label={t.nav.account}>
-            <User size={18} />
-          </Link>
-          <Link className="icon-btn" href={`/${lang}/cart`} aria-label={t.nav.cart}>
-            <ShoppingBag size={18} />
-            {cartCount > 0 && <span className="num">{cartCount}</span>}
-          </Link>
-        </div>
-      </header>
-    </>
+        ))}
+      </nav>
+      <div className="head-end">
+        <Link href={peerUrl(path, lang)} hrefLang={en ? 'zh-Hant' : 'en'} lang={en ? 'zh-Hant' : 'en'}>
+          {en ? '中文' : 'English'}
+        </Link>
+        <Link href={`/${lang}/cart`} aria-current={path === `/${lang}/cart` ? 'page' : undefined}>
+          {en ? 'Bag' : '購物袋'}{n > 0 ? ` (${n})` : ''}
+        </Link>
+      </div>
+    </header>
   );
 }

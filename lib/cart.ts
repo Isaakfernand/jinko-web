@@ -13,6 +13,7 @@
    ============================================================= */
 'use client';
 
+import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import {
@@ -58,15 +59,12 @@ interface CartState {
   count: () => number;
   subtotal: (currency?: Currency) => number;
   depositTotal: (currency?: Currency) => number;
-  /** First-run seed for demo continuity — only seeds when state has
-      never been touched. Page authors can skip via `noSeed: true`. */
-  seedIfEmpty: () => void;
 }
 
 const genId = () =>
   'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
 
-const STORAGE_KEY = 'jinko-cart-v1';
+const STORAGE_KEY = 'jinko-bag-v2';
 
 export const useCart = create<CartState>()(
   persist(
@@ -140,42 +138,6 @@ export const useCart = create<CartState>()(
           );
       },
 
-      seedIfEmpty: () => {
-        if (get().items.length > 0) return;
-        // Only seed if the persisted slot is genuinely empty (no prior interaction)
-        if (typeof window !== 'undefined' && window.localStorage.getItem(STORAGE_KEY) !== null) {
-          try {
-            const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
-            if (stored?.state?.items?.length > 0) return;
-            if (stored?.state?.seeded === true) return;
-          } catch {}
-        }
-        const seed: NewCartItem[] = [
-          { silhouette: 'standing-collar', fabric: 'indigo-twill', size: 50, collar: 'notch', lining: 'navy-cupro', currency: 'HKD' },
-          { silhouette: 'standing-collar', fabric: 'bengara-wool', size: 50, collar: 'stand', lining: 'natural-linen', currency: 'HKD' },
-        ];
-        const items: CartItem[] = seed.map((s) => {
-          const p = computePrice({
-            silhouette: s.silhouette,
-            fabric: s.fabric,
-            currency: s.currency || 'HKD',
-          });
-          return {
-            id: genId(),
-            addedAt: Date.now(),
-            currency: s.currency || 'HKD',
-            price: p.total,
-            deposit: p.deposit,
-            size: s.size ?? 50,
-            collar: s.collar ?? null,
-            lining: s.lining ?? null,
-            notes: null,
-            silhouette: s.silhouette,
-            fabric: s.fabric,
-          };
-        });
-        set({ items });
-      },
     }),
     {
       name: STORAGE_KEY,
@@ -186,12 +148,14 @@ export const useCart = create<CartState>()(
   )
 );
 
-/**
- * Hook-friendly cart count selector. Returns 0 during SSR to avoid
- * hydration mismatches; the real value lands on hydration.
- */
+/** Bag count. 0 until mounted, so server and client markup agree. */
 export function useCartCount(): number {
-  const items = useCart((s) => s.items);
-  // During SSR / pre-hydration, items is the persisted default ([]).
-  return items.length;
+  const n = useCart((s) => s.items.length);
+  return useMounted() ? n : 0;
+}
+
+export function useMounted(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(true), []);
+  return on;
 }

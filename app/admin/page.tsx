@@ -8,7 +8,6 @@ export const metadata = {
 };
 
 const tiles = [
-  { href: '/admin/styles',    icon: '◐', title: 'Style Editor',  sub: 'Typography · gold colour · live preview' },
   { href: '/admin/galleries', icon: '▦', title: 'Photo Galleries', sub: 'Reorder jacket photos · drag to arrange' },
   { href: '/admin/fabrics',   icon: '⬡', title: 'Fabrics',       sub: 'Add · edit · remove cloth options' },
   { href: '/admin/inventory', icon: '⊟', title: 'Inventory',     sub: 'Stock levels per fabric' },
